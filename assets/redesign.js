@@ -98,3 +98,21 @@
     initQuoteFrames();
   }
 })();
+
+
+(function () {
+  // file-directory: canonical directory links ("./", "../", "vehicles/") work on the
+  // web server; when a page is opened directly from disk (file://), route them to
+  // the folder's index.html so local preview navigation keeps working.
+  if (window.location.protocol !== 'file:') return;
+  document.addEventListener('click', function (event) {
+    var link = event.target && event.target.closest ? event.target.closest('a[href]') : null;
+    if (!link || link.target === '_blank') return;
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    var url;
+    try { url = new URL(link.href, window.location.href); } catch (e) { return; }
+    if (url.protocol !== 'file:' || !url.pathname.endsWith('/')) return;
+    event.preventDefault();
+    window.location.href = url.pathname + 'index.html' + url.search + url.hash;
+  }, true);
+})();
