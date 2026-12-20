@@ -4,6 +4,23 @@
     var toggle = document.querySelector('.nav-toggle');
     var backdrop = document.querySelector('.nav-backdrop');
     var nav = document.querySelector('.main-nav');
+
+    function trackCall(link) {
+      if (typeof window.gtag !== 'function') return;
+      window.gtag('event', 'click_to_call', {
+        event_category: 'engagement',
+        event_label: link.getAttribute('href') || 'tel',
+        link_text: (link.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 80),
+        transport_type: 'beacon'
+      });
+    }
+
+    document.querySelectorAll('a[href^="tel:"]').forEach(function (link) {
+      link.addEventListener('click', function () {
+        trackCall(link);
+      });
+    });
+
     if (!toggle || !nav) return;
 
     function closeMenu() {
@@ -28,10 +45,56 @@
       link.addEventListener('click', closeMenu);
     });
     document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape') closeMenu();
+      if (event.key === 'Escape' && body.classList.contains('nav-open')) {
+        closeMenu();
+        toggle.focus();
+      }
     });
     window.addEventListener('resize', function () {
-      if (window.innerWidth > 900) closeMenu();
+      if (window.innerWidth > 1130) closeMenu();
     });
   });
+})();
+
+(function () {
+  // The hosted quote form switches from a single-column layout (iframe <= 760px
+  // wide) to a two-column layout (iframe > 760px wide), so its natural height
+  // changes with width. Size the iframe to the form height to avoid large gaps
+  // or clipped fields. Values measured from https://autoglassquote.netlify.app/.
+  var HEIGHTS = [
+    [220, 2040], [230, 1990], [240, 1956], [250, 1925], [270, 1890],
+    [280, 1872], [290, 1839], [300, 1806], [330, 1786], [345, 1762],
+    [400, 1721], [420, 1705], [440, 1686], [480, 1652], [520, 1634],
+    [580, 1617], [600, 1602], [620, 1584], [760, 1567], [800, 1013],
+    [Infinity, 995]
+  ];
+  function quoteFrameHeight(width) {
+    for (var i = 0; i < HEIGHTS.length; i++) {
+      if (width <= HEIGHTS[i][0]) return HEIGHTS[i][1];
+    }
+    return 980;
+  }
+  function initQuoteFrames() {
+    var frames = document.querySelectorAll('.quote-iframe-wrap iframe');
+    if (!frames.length) return;
+    function size(frame) {
+      var width = frame.getBoundingClientRect().width;
+      if (!width) return;
+      var next = quoteFrameHeight(width) + 'px';
+      if (frame.style.height !== next) frame.style.height = next;
+    }
+    function sizeAll() { frames.forEach(size); }
+    sizeAll();
+    window.addEventListener('load', sizeAll);
+    window.addEventListener('resize', sizeAll);
+    if (window.ResizeObserver) {
+      var ro = new ResizeObserver(sizeAll);
+      frames.forEach(function (frame) { ro.observe(frame.parentNode); });
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initQuoteFrames);
+  } else {
+    initQuoteFrames();
+  }
 })();
