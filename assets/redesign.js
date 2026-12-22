@@ -58,14 +58,14 @@
 
 (function () {
   // The hosted quote form switches from a single-column layout (iframe <= 760px
-  // wide) to a two-column layout (iframe > 760px wide), so its natural height
+  // wide) to a two-column layout (iframe >= 761px wide), so its natural height
   // changes with width. Size the iframe to the form height to avoid large gaps
   // or clipped fields. Values measured from https://autoglassquote.netlify.app/.
   var HEIGHTS = [
     [220, 2040], [230, 1990], [240, 1956], [250, 1925], [270, 1890],
     [280, 1872], [290, 1839], [300, 1806], [330, 1786], [345, 1762],
     [400, 1721], [420, 1705], [440, 1686], [480, 1652], [520, 1634],
-    [580, 1617], [600, 1602], [620, 1584], [760, 1567], [800, 1013],
+    [580, 1617], [600, 1602], [620, 1584], [760, 1567], [761, 1013],
     [Infinity, 995]
   ];
   function quoteFrameHeight(width) {
