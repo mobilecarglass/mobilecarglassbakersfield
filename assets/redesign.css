@@ -321,3 +321,21 @@ p{margin:0 0 16px}
 @media(min-width:1131px){
   .quote-form-row .feature-media{position:sticky;top:100px;align-self:start}
 }
+
+/* Bakersfield layout variants 2026-12-24: visual variety across city and vehicle pages */
+.layout-v1 .hero{min-height:58vh}
+.layout-v1 .hero::before{background:linear-gradient(180deg,rgba(0,0,0,.86) 0%,rgba(0,0,0,.6) 100%)}
+.layout-v1 .feature-row{gap:44px}
+.layout-v1 .feature-media img{aspect-ratio:16/10;border-radius:18px}
+
+.layout-v2 .hero{min-height:60vh}
+.layout-v2 .hero::before{background:linear-gradient(90deg,rgba(0,0,0,.8) 0%,rgba(0,0,0,.5) 55%,rgba(0,0,0,.2) 100%)}
+.layout-v2 .feature-row{gap:38px}
+.layout-v2 .feature-media img{aspect-ratio:4/3;border-radius:22px}
+
+.layout-v3 .hero{min-height:62vh}
+.layout-v3 .hero::before{background:linear-gradient(135deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.55) 60%,rgba(0,0,0,.3) 100%)}
+.layout-v3 .feature-row{gap:52px}
+.layout-v3 .feature-media img{border-radius:18px}
+.layout-v3 .feature-row:not(.quote-form-row) .feature-media{transform:rotate(-0.6deg)}
+@media(max-width:1130px){.layout-v3 .feature-row:not(.quote-form-row) .feature-media{transform:none}}
